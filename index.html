@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="mr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#123b3a">
+  <meta name="description" content="VisionCare AI - daily eye wellness routine, reminders and healthy habits.">
+  <title>VisionCare AI</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">◉</span><span>VisionCare <b>AI</b><small>DAILY EYE WELLNESS</small></span></a>
+  <div class="top-actions">
+    <button id="langBtn" class="ghost" aria-label="Change language">मराठी / EN</button>
+    <button id="notifyBtn" class="primary small">Enable alerts</button>
+  </div>
+</header>
+<main class="container">
+  <section class="hero">
+    <div>
+      <p class="eyebrow" data-i18n="personal">YOUR PERSONAL WELLNESS SPACE</p>
+      <h1 data-i18n="welcome">डोळ्यांची काळजी, रोजच्या सवयींमधून.</h1>
+      <p class="hero-copy" data-i18n="intro">लहान reminders, संतुलित आहार आणि हलकी विश्रांती — रोज स्वतःसाठी.</p>
+      <div class="hero-actions"><a href="#routine" class="primary linkbtn" data-i18n="startRoutine">आजची दिनचर्या सुरू करा</a><a href="#reminders" class="secondary linkbtn" data-i18n="setAlarm">अलार्म सेट करा</a></div>
+    </div>
+    <div class="hero-art" aria-hidden="true"><div class="orb"><span>◉</span></div><div class="art-caption">REST · BLINK · REPEAT</div></div>
+  </section>
+
+  <section class="stats">
+    <article class="stat"><span data-i18n="today">आजचा दिवस</span><strong id="todayDate">—</strong><small data-i18n="yourRoutine">तुमची वैयक्तिक दिनचर्या</small></article>
+    <article class="stat"><span data-i18n="completed">पूर्ण केले</span><strong><span id="doneCount">0</span>/5</strong><small data-i18n="dailyHabits">आजच्या सवयी</small></article>
+    <article class="stat"><span data-i18n="nextReminder">पुढील सूचना</span><strong id="nextAlarm">—</strong><small data-i18n="scheduled">नियोजित reminder</small></article>
+  </section>
+
+  <section class="section" id="routine">
+    <div class="section-heading"><div><p class="eyebrow" data-i18n="dailyPlan">DAILY PLAN</p><h2 data-i18n="routineTitle">आजची दिनचर्या</h2></div><span class="pill" data-i18n="15min">15 मिनिटे</span></div>
+    <div class="routine-grid">
+      <article class="panel routine-card">
+        <div class="card-top"><span class="icon">☀</span><span class="pill green">MORNING</span></div>
+        <h3 data-i18n="morningYoga">सकाळची हलकी Yoga Routine</h3>
+        <p class="muted" data-i18n="routineDesc">शरीर रिलॅक्स करा आणि डोळ्यांना विश्रांती द्या.</p>
+        <ol class="steps">
+          <li><span><b data-i18n="step1">हलके स्ट्रेचिंग</b><small data-i18n="step1d">मान व खांदे सावकाश हलवा · 3 मिनिटे</small></span><input type="checkbox" class="task" data-task="0"></li>
+          <li><span><b data-i18n="step2">शांत श्वास</b><small data-i18n="step2d">नैसर्गिक श्वास घ्या; श्वास रोखू नका · 3 मिनिटे</small></span><input type="checkbox" class="task" data-task="1"></li>
+          <li><span><b data-i18n="step3">सोपे योगासन</b><small data-i18n="step3d">ताडासन किंवा आरामदायी स्ट्रेच · 5 मिनिटे</small></span><input type="checkbox" class="task" data-task="2"></li>
+          <li><span><b data-i18n="step4">दूर पाहून विश्रांती</b><small data-i18n="step4d">दूरच्या वस्तूकडे पाहा आणि नैसर्गिकपणे पापण्या लवा · 2 मिनिटे</small></span><input type="checkbox" class="task" data-task="3"></li>
+          <li><span><b data-i18n="step5">शांत बसा</b><small data-i18n="step5d">डोळे न दाबता आराम करा · 2 मिनिटे</small></span><input type="checkbox" class="task" data-task="4"></li>
+        </ol>
+        <div class="progress-track"><div id="progressBar"></div></div><p class="progress-label" id="progressText">0% पूर्ण</p>
+      </article>
+      <article class="panel tip-card">
+        <span class="icon">⌁</span><p class="eyebrow" data-i18n="quickTip">QUICK EYE BREAK</p>
+        <h3>20–20–20</h3>
+        <p data-i18n="tipText">प्रत्येक 20 मिनिटांनी, 20 फूट दूर असलेल्या वस्तूकडे किमान 20 सेकंद पाहा.</p>
+        <button id="breakBtn" class="secondary" data-i18n="startBreak">20 सेकंदांचा ब्रेक सुरू करा</button>
+        <strong id="breakTimer" class="timer"></strong>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="reminders">
+    <div class="section-heading"><div><p class="eyebrow" data-i18n="reminderCenter">REMINDER CENTER</p><h2 data-i18n="alarmTitle">तुमचे अलार्म</h2></div><span class="pill" data-i18n="localSave">या डिव्हाइसवर सेव्ह</span></div>
+    <div class="panel">
+      <p class="muted" data-i18n="alarmExplain">वेळ निवडा. वेबसाइट उघडी असताना ती वेळ झाल्यावर सूचना दिसेल. Browser notifications साठी परवानगी द्या.</p>
+      <form id="alarmForm" class="alarm-form">
+        <label><span data-i18n="activity">कशासाठी?</span><input id="alarmTitleInput" required maxlength="60" placeholder="उदा. Morning yoga"></label>
+        <label><span data-i18n="time">वेळ</span><input id="alarmTime" type="time" required value="07:00"></label>
+        <button class="primary" type="submit" data-i18n="addAlarm">+ अलार्म जोडा</button>
+      </form>
+      <div id="alarmList" class="alarm-list"></div>
+      <p class="note" data-i18n="alarmNote">टीप: ब्राउझर/फोनची battery restrictions, notification permission आणि इंटरनेट यामुळे सूचना उशिरा येऊ शकतात. वेबसाइट बंद असताना अचूक alarm साठी स्वतंत्र push-server आवश्यक आहे.</p>
+    </div>
+  </section>
+
+  <section class="section" id="diet">
+    <div class="section-heading"><div><p class="eyebrow" data-i18n="nutrition">NUTRITION</p><h2 data-i18n="dietTitle">डोळ्यांसाठी संतुलित आहार</h2></div></div>
+    <div class="diet-grid">
+      <article class="panel food"><span class="food-icon">🥬</span><div><b data-i18n="leafy">हिरव्या पालेभाज्या</b><p data-i18n="leafyDesc">पालक, मेथी — lutein आणि zeaxanthin चे स्रोत.</p></div></article>
+      <article class="panel food"><span class="food-icon">🥕</span><div><b data-i18n="carrot">गाजर व रंगीत भाज्या</b><p data-i18n="carrotDesc">गाजर, रताळे — beta-carotene / vitamin A चे स्रोत.</p></div></article>
+      <article class="panel food"><span class="food-icon">🍊</span><div><b data-i18n="fruit">फळे</b><p data-i18n="fruitDesc">आवळा, पेरू, पपई — vitamin C आणि इतर पोषक घटक.</p></div></article>
+      <article class="panel food"><span class="food-icon">🥜</span><div><b data-i18n="nuts">सुका मेवा व बिया</b><p data-i18n="nutsDesc">बदाम, अक्रोड, जवस — चांगले fats आणि vitamin E.</p></div></article>
+      <article class="panel food"><span class="food-icon">🐟</span><div><b data-i18n="omega">Omega-3 स्रोत</b><p data-i18n="omegaDesc">मासे किंवा जवस/चिया बिया — संतुलित आहाराचा भाग.</p></div></article>
+      <article class="panel food"><span class="food-icon">🥣</span><div><b data-i18n="balanced">संतुलित जेवण</b><p data-i18n="balancedDesc">डाळ, कडधान्ये, धान्ये आणि विविध भाज्या.</p></div></article>
+    </div>
+    <p class="note" data-i18n="dietNote">आहार एकूण आरोग्यास मदत करतो; चष्म्याचा नंबर, मोतीबिंदू किंवा इतर डोळ्यांचे आजार बरे करत नाही. वैयक्तिक आहारासाठी डॉक्टर/आहारतज्ज्ञांचा सल्ला घ्या.</p>
+  </section>
+
+  <section class="section" id="ayurveda">
+    <div class="section-heading"><div><p class="eyebrow" data-i18n="traditional">TRADITIONAL KNOWLEDGE</p><h2 data-i18n="ayurvedaTitle">आयुर्वेद आणि सुरक्षितता</h2></div></div>
+    <div class="panel safety">
+      <div><span class="icon">✦</span><h3 data-i18n="tradition">परंपरागत माहिती</h3><p data-i18n="traditionText">सुश्रुत संहिता आणि अष्टांगहृदयात नेत्रविषयक पारंपरिक वर्णने आहेत. ती ऐतिहासिक/परंपरागत माहिती म्हणून वाचा; आधुनिक वैद्यकीय निदानाचा पर्याय समजू नका.</p></div>
+      <div class="warning"><b data-i18n="safetyTitle">डोळ्यांत घरगुती पदार्थ टाकू नका</b><p data-i18n="safetyText">त्रिफळा पाणी, मध, तूप, गुलाबपाणी किंवा घरगुती वनौषधींचे मिश्रण डोळ्यांत टाकू नका. संसर्ग किंवा इजा होऊ शकते.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading"><div><p class="eyebrow" data-i18n="important">IMPORTANT</p><h2 data-i18n="whenHelp">कधी तातडीने मदत घ्यावी?</h2></div></div>
+    <div class="panel urgent"><p data-i18n="urgentText">अचानक दृष्टी कमी होणे, तीव्र डोळेदुखी, प्रकाशाचे चमकणे/नवीन तरंगते डाग, पडद्यासारखी सावली, डोळ्याला इजा किंवा रसायन जाणे — त्वरित नेत्रतज्ज्ञ किंवा आपत्कालीन सेवेकडे जा.</p></div>
+  </section>
+  <footer><b>VisionCare AI</b><span data-i18n="footer">Wellness companion · वैद्यकीय निदान किंवा उपचार नाही.</span></footer>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
